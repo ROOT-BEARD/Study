@@ -40,14 +40,16 @@ public class Database {
         @PropertyName("Set_name")
         public String set_name;
         @PropertyName("UID")
-        public int uid;
+        public String uid;
 
-        public Set(String set_name, int uid){
+        public Set() {}
+
+        public Set(String set_name, String uid){
             this.set_name = set_name;
             this.uid = uid;
         }
 
-        public Set(String id, String set_name, int uid){
+        public Set(String id, String set_name, String uid){
             this.id = id;
             this.set_name = set_name;
             this.uid = uid;

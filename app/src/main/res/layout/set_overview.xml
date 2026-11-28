@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/textViewFront"
+    android:layout_width="192dp"
+    android:layout_height="192dp"
+    android:gravity="center"
+    android:text="NAME"
+    android:textStyle="bold"
+    android:background="@drawable/background"
+    android:textAlignment="center"
+    android:textSize="24sp"
+    android:layout_margin="3dp"/>

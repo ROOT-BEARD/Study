@@ -1,4 +1,4 @@
-package com.example.study;
+package com.example.study.Adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.study.Database.Database;
+import com.example.study.R;
 
 import java.util.List;
 

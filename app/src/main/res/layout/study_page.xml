@@ -35,7 +35,7 @@
             android:padding="10dp"
             android:layout_width="300dp"
             android:layout_height="300dp"
-            android:background="#6A6A6A"
+            android:background="@drawable/background"
             android:gravity="center"
             android:text="FRONT"
             android:clickable="true"
