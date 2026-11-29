@@ -6,6 +6,15 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,16 +24,30 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Study">
+<<<<<<< HEAD
         <activity
             android:name=".Pages.MainActivity"
+=======
+
+        <!-- Main launcher -->
+        <activity
+            android:name=".MainActivity"
+>>>>>>> origin/feature/auth-statistics
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
+<<<<<<< HEAD
                 <category android:name="android.intent.category.LAUNCHER" />
+=======
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+>>>>>>> origin/feature/auth-statistics
             </intent-filter>
+
         </activity>
+<<<<<<< HEAD
         <activity
             android:name=".Pages.TimerActivity"
             android:exported="false" />
@@ -33,9 +56,16 @@
             android:exported="false" />
         <activity
             android:name=".Pages.CompleteActivity"
+=======
+
+        <!-- Firebase Authentication -->
+        <activity
+            android:name=".LoginActivity"
+>>>>>>> origin/feature/auth-statistics
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+<<<<<<< HEAD
             android:name=".Pages.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
@@ -43,11 +73,33 @@
             android:name=".Pages.RegisterActivity"
             android:exported="false" />
 
+=======
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Study -->
+        <activity
+            android:name=".Pages.StudyActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".Pages.CompleteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Timer -->
+        <activity
+            android:name=".Pages.TimerActivity"
+            android:exported="false" />
+
+>>>>>>> origin/feature/auth-statistics
         <service
             android:name=".TimerService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse">
+<<<<<<< HEAD
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="User-started Pomodoro timer with an ongoing countdown notification" />
@@ -61,6 +113,15 @@
             android:name=".Pages.SetOverviewActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+=======
+
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started Pomodoro timer with an ongoing countdown notification" />
+
+        </service>
+
+>>>>>>> origin/feature/auth-statistics
     </application>
 
 </manifest>

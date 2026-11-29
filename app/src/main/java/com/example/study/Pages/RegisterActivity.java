@@ -1,6 +1,7 @@
 
 package com.example.study.Pages;
 
+import com.example.study.MainActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
