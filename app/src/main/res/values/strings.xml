@@ -12,4 +12,9 @@
     <string name="auth">AUTH</string>
     <string name="sets">SETS</string>
     <string name="timer_resume">Resume</string>
+    <string name="timer_break">Break</string>
+    <string name="session">Session</string>
+    <string name="reset">Reset</string>
+    <string name="long_break">Long Break</string>
+    <string name="bookworm">BookWorm</string>
 </resources>

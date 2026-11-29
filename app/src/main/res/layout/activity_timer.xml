@@ -13,7 +13,7 @@
         android:layout_marginStart="104dp"
         android:layout_marginBottom="6dp"
         android:gravity="center"
-        android:text="Break"
+        android:text="@string/timer_break"
         app:layout_constraintBottom_toTopOf="@+id/breakInput"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -39,7 +39,7 @@
         android:layout_marginTop="60dp"
         android:layout_marginEnd="112dp"
         android:gravity="center"
-        android:text="Session"
+        android:text="@string/session"
         android:textSize="34sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.523"
@@ -54,7 +54,7 @@
         android:layout_marginStart="125dp"
         android:layout_marginEnd="125dp"
         android:layout_marginBottom="52dp"
-        android:text="Reset"
+        android:text="@string/reset"
         android:textAppearance="@style/TextAppearance.AppCompat.Display1"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -68,7 +68,7 @@
         android:layout_marginStart="125dp"
         android:layout_marginEnd="125dp"
         android:layout_marginBottom="20dp"
-        android:text="Start/Stop"
+        android:text="@string/timer_start"
         android:textAppearance="@style/TextAppearance.AppCompat.Display1"
         app:layout_constraintBottom_toTopOf="@+id/resetButton"
         app:layout_constraintEnd_toEndOf="parent"
@@ -126,7 +126,7 @@
         android:layout_marginStart="95dp"
         android:layout_marginBottom="12dp"
         android:gravity="center"
-        android:text="Long Break"
+        android:text="@string/long_break"
         app:layout_constraintBottom_toTopOf="@+id/longBreakInput"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -137,7 +137,7 @@
         android:layout_marginEnd="104dp"
         android:layout_marginBottom="6dp"
         android:gravity="center"
-        android:text="Session"
+        android:text="@string/session"
         app:layout_constraintBottom_toTopOf="@+id/sessionInput"
         app:layout_constraintEnd_toEndOf="parent" />
 
