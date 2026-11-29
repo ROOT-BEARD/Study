@@ -1,8 +1,15 @@
 <resources>
     <string name="app_name">Study</string>
-    <string name="_long_break_default">15:00</string>
-    <string name="_short_break_default">5:00</string>
-    <string name="_session_default">25:00</string>
-    <string name="_timer_start">Start</string>
-    <string name="_timer_pause">Pause</string>
+    <string name="long_break_default">15:00</string>
+    <string name="short_break_default">5:00</string>
+    <string name="session_default">25:00</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pause</string>
+    <string name="statistics">Statistics</string>
+    <string name="current_study_streak">Current Study Streak</string>
+    <string name="stats">STATS</string>
+    <string name="timer">TIMER</string>
+    <string name="auth">AUTH</string>
+    <string name="sets">SETS</string>
+    <string name="timer_resume">Resume</string>
 </resources>

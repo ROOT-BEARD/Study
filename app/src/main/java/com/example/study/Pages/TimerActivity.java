@@ -141,8 +141,8 @@ public class TimerActivity extends AppCompatActivity {
         binding.timerLabel.setText(state.phaseLabel);
         binding.timerView.setText(formatDuration(state.remainingMillis));
         binding.startStopButton.setText(state.running
-                ? R.string._timer_pause
-                : state.started ? R.string.timer_resume : R.string._timer_start);
+                ? R.string.timer_pause
+                : state.started ? R.string.timer_resume : R.string.timer_start);
         setDurationFieldsEnabled(!state.started);
     }
 

@@ -84,7 +84,7 @@
         android:gravity="center"
         android:inputType="text"
         android:padding="8dp"
-        android:text="@string/_short_break_default"
+        android:text="@string/short_break_default"
         android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/timerView" />
@@ -99,7 +99,7 @@
         android:gravity="center"
         android:inputType="text"
         android:padding="8dp"
-        android:text="@string/_long_break_default"
+        android:text="@string/long_break_default"
         android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/timerView" />
@@ -114,7 +114,7 @@
         android:gravity="center"
         android:inputType="text"
         android:padding="8dp"
-        android:text="@string/_session_default"
+        android:text="@string/session_default"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/timerView" />

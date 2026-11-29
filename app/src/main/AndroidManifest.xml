@@ -34,20 +34,25 @@
             android:name=".Pages.CompleteActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
-
         <activity
             android:name=".Pages.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"/>
-
         <activity
             android:name=".Pages.RegisterActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".Pages.StatsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Pages.SetOverviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Pages.CardOverviewActivity"
+            android:exported="false" />
 
         <service
-            android:name=".TimerService"
+            android:name=".Services.TimerService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse">

@@ -3,50 +3,26 @@ package com.example.study.Pages;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.view.View;
-import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.study.R;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-
 
 public class MainActivity extends AppCompatActivity {
-
-    private FirebaseAuth firebaseAuth;
-
-    private Button btnStudy;
-    private Button btnStatistics;
-    private Button btnSets;
-    private Button btnLogout;
-    private Button buttonAuth;
-    private Button btnTimer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        firebaseAuth = FirebaseAuth.getInstance();
-
-        // Match IDs in activity_main.xml
-        btnStudy = findViewById(R.id.study_button);
-        btnStatistics = findViewById(R.id.stats_button);
-        btnSets = findViewById(R.id.sets_button);
-        btnLogout = findViewById(R.id.btnLogout);
-        buttonAuth = findViewById(R.id.buttonAuth);
-        btnTimer = findViewById(R.id.timer_button);
-
-        // Firebase login
-        buttonAuth.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    LoginActivity.class
-            );
-            startActivity(intent);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
         });
 
         Button statsButton = findViewById(R.id.stats_button);
@@ -57,97 +33,9 @@ public class MainActivity extends AppCompatActivity {
         timerButton.setOnClickListener(v -> openScreen(TimerActivity.class));
         authButton.setOnClickListener(v -> openScreen(RegisterActivity.class));
         setsButton.setOnClickListener(v-> openScreen(SetOverviewActivity.class));
+        statsButton.setOnClickListener(v-> openScreen(StatsActivity.class));
     }
     private void openScreen(Class<?> destination) {
         startActivity(new Intent(this, destination));
-        // Firebase logout
-        btnLogout.setOnClickListener(v -> {
-            firebaseAuth.signOut();
-
-            Toast.makeText(
-                    MainActivity.this,
-                    "Logged out successfully",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            updateAuthButtons();
-        });
-
-        // Study button
-        btnStudy.setOnClickListener(v -> {
-            FirebaseUser user = firebaseAuth.getCurrentUser();
-
-            if (user == null) {
-                Toast.makeText(
-                        MainActivity.this,
-                        "Please log in first",
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                startActivity(new Intent(
-                        MainActivity.this,
-                        LoginActivity.class
-                ));
-                return;
-            }
-
-            // Study page navigation will be connected
-            // to your team's existing StudyPage activity.
-            Toast.makeText(
-                    MainActivity.this,
-                    "Study selected",
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
-
-        // Statistics button
-        btnStatistics.setOnClickListener(v -> {
-            Toast.makeText(
-                    MainActivity.this,
-                    "Statistics selected",
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
-
-        // Sets button
-        btnSets.setOnClickListener(v -> {
-            Toast.makeText(
-                    MainActivity.this,
-                    "Sets selected",
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
-
-        // Timer button
-        btnTimer.setOnClickListener(v -> {
-            Toast.makeText(
-                    MainActivity.this,
-                    "Timer selected",
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
-
-        updateAuthButtons();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        if (firebaseAuth != null) {
-            updateAuthButtons();
-        }
-    }
-
-    private void updateAuthButtons() {
-        FirebaseUser currentUser = firebaseAuth.getCurrentUser();
-
-        if (currentUser != null) {
-            buttonAuth.setVisibility(View.GONE);
-            btnLogout.setVisibility(View.VISIBLE);
-        } else {
-            buttonAuth.setVisibility(View.VISIBLE);
-            btnLogout.setVisibility(View.GONE);
-        }
     }
 }
