@@ -18,6 +18,11 @@ public class SetService {
         //void onError();
     }
 
+    public void deleteSet(String setId){
+        db.collection("Sets")
+                .document(setId)
+                .delete();
+    }
     public void getSets(String userId, SetService.onSetCallback listener){
         db.collection("Sets")
                 .whereEqualTo("UID", userId)

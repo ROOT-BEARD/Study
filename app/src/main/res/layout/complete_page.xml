@@ -54,6 +54,16 @@
                 android:textStyle="bold"
                 android:layout_gravity="center"
                 />
+            <TextView
+                android:id="@+id/textPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="80%"
+                android:layout_marginBottom="3dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                />
             <Button
                 android:id="@+id/buttonContinue"
                 android:layout_width="match_parent"

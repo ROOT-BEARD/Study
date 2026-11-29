@@ -77,4 +77,34 @@ public class Database {
             this.user_id = user_id;
         }
     }
+
+    public static class Session {
+        @DocumentId
+        public String id;
+        @PropertyName("UID")
+        public String user_id;
+        @PropertyName("Set_id")
+        public String set_id;
+        @PropertyName("Score")
+        public String score;
+        @PropertyName("Created_at")
+        public String created_at;
+
+        public Session() {}
+
+        public Session(String user_id, String set_id, String score, String created_at){
+            this.user_id = user_id;
+            this.set_id = set_id;
+            this.score = score;
+            this.created_at = created_at;
+        }
+
+        public Session(String id, String user_id, String set_id, String score, String created_at){
+            this.id = id;
+            this.user_id = user_id;
+            this.set_id = set_id;
+            this.score = score;
+            this.created_at = created_at;
+        }
+    }
 }

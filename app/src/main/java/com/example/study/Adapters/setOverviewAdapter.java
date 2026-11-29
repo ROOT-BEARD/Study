@@ -19,7 +19,14 @@ public class setOverviewAdapter extends RecyclerView.Adapter<setOverviewAdapter.
 
     private final List<Database.Set> setList;
 
-    public setOverviewAdapter(List<Database.Set> setList) {
+    public interface OnSetClickListener {
+        void onSetClick(Database.Set set, int position);
+    }
+
+    private final OnSetClickListener listener;
+
+    public setOverviewAdapter(List<Database.Set> setList, OnSetClickListener listener) {
+        this.listener = listener;
         this.setList = setList;
     }
 
@@ -47,12 +54,10 @@ public class setOverviewAdapter extends RecyclerView.Adapter<setOverviewAdapter.
         holder.frontText.setText(curSet.set_name);
 
         holder.itemView.setOnClickListener(v->{
-            Intent intent = new Intent(v.getContext(), CardOverviewActivity.class);
-            intent.putExtra("SetId", curSet.id);
-            intent.putExtra("SetName", curSet.set_name);
-            v.getContext().startActivity(intent);
+            if(listener != null){
+                listener.onSetClick(curSet, holder.getAdapterPosition());
+            }
         });
-        return;
     }
 
     @Override

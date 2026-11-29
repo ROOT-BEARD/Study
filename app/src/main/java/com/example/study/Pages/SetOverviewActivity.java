@@ -1,11 +1,13 @@
 package com.example.study.Pages;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -21,18 +23,23 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.study.Adapters.setOverviewAdapter;
 import com.example.study.Database.Database;
 import com.example.study.R;
+import com.example.study.Services.AuthService;
 import com.example.study.Services.SetService;
 import com.example.study.Adapters.cardOverviewAdapter;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SetOverviewActivity extends AppCompatActivity {
 
+    private FirebaseUser user;
     private Button addButton, createButton;
     private ConstraintLayout popOver;
     private EditText nameText;
+    private View backgroundTint;
     private final SetService setService = new SetService();
+    private final AuthService authService = new AuthService();
     private List<Database.Set> setList = new ArrayList<>();
 
     @Override
@@ -46,29 +53,52 @@ public class SetOverviewActivity extends AppCompatActivity {
             return insets;
         });
 
+        backgroundTint = findViewById(R.id.viewBackgroundTint);
         addButton = findViewById(R.id.buttonAdd);
         createButton = findViewById(R.id.buttonCreate);
         popOver = findViewById(R.id.constraintAddPopover);
         nameText = findViewById(R.id.editTextName);
 
-        addButton.setOnClickListener(v->{
-            popOver.setVisibility(View.VISIBLE);
-        });
+        addButton.setOnClickListener(v->openPopOver());
 
-        createButton.setOnClickListener(v->{
-            if(!nameText.getText().toString().isEmpty()){
-                Database.Set newSet = new Database.Set(nameText.getText().toString(), "0");
-                setService.addSet(newSet);
-            }
-            popOver.setVisibility(View.GONE);
-            getSets();
-        });
+        backgroundTint.setOnClickListener(v->closePopOver());
 
+        createButton.setOnClickListener(v->handleAddSet());
+
+        user = authService.getCurrentUser();
         getSets();
     }
 
+    private void handleAddSet() {
+        if(user == null){
+            displayMessage("MUST SIGN IN TO CREATE SET");
+            return;
+        }
+        if(!nameText.getText().toString().isEmpty()){
+            Database.Set newSet = new Database.Set(nameText.getText().toString(), user.getUid());
+            setService.addSet(newSet);
+        }
+        closePopOver();
+        getSets();
+    }
+
+    private void closePopOver() {
+        backgroundTint.setVisibility(View.GONE);
+        popOver.setVisibility(View.GONE);
+    }
+
+    private void openPopOver() {
+        backgroundTint.setVisibility(View.VISIBLE);
+        popOver.setVisibility(View.VISIBLE);
+    }
+
+    private void displayMessage(String message){
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
     private void getSets(){
-        setService.getSets("0", new SetService.onSetCallback() {
+        if(user == null) return;
+        setService.getSets(user.getUid(), new SetService.onSetCallback() {
             @Override
             public void onLoaded(List<Database.Set> sets) {
                 setList = sets;
@@ -76,7 +106,16 @@ public class SetOverviewActivity extends AppCompatActivity {
                 RecyclerView recyclerView = findViewById(R.id.RecyclerViewSets);
                 recyclerView.setLayoutManager(new GridLayoutManager(SetOverviewActivity.this, 2));
 
-                setOverviewAdapter adapter = new setOverviewAdapter(setList);
+                setOverviewAdapter adapter = new setOverviewAdapter(setList, new setOverviewAdapter.OnSetClickListener() {
+                    @Override
+                    public void onSetClick(Database.Set set, int position) {
+                        Intent intent = new Intent(getApplicationContext(), CardOverviewActivity.class);
+                        intent.putExtra("SetId", set.id);
+                        intent.putExtra("SetName", set.set_name);
+                        startActivity(intent);
+                        finish();
+                    }
+                });
                 recyclerView.setAdapter(adapter);
             }
         });

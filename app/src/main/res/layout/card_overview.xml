@@ -13,8 +13,9 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:text="FRONT"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMaxTextSize="24sp"
         android:textAlignment="center"
-        android:textSize="12sp"
         android:layout_marginRight="25dp"/>
 
     <TextView
@@ -27,7 +28,8 @@
         android:layout_width="150dp"
         android:layout_height="match_parent"
         android:text="BACK"
-        android:textSize="12sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMaxTextSize="24sp"
         android:layout_gravity="center"
         android:textAlignment="center"
         android:gravity="center"

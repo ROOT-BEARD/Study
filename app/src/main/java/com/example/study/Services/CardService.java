@@ -15,6 +15,12 @@ public class CardService {
                 .add(card);
     }
 
+    public void updateCard(Database.Card card){
+        db.collection("Cards")
+                .document(card.id)
+                .update("Front", card.front, "Back", card.back);
+    }
+
     public interface onCardCallback{
         void onLoaded(List<Database.Card> cards);
         //void onError();
@@ -30,6 +36,11 @@ public class CardService {
                 });
     }
 
+    public void deleteCard(String cardId){
+        db.collection("Cards")
+                .document(cardId)
+                .delete();
+    }
     public static void markLearnedCards(List<String> card_ids){
         for(String id : card_ids){
             Database.Learned learned = new Database.Learned("1", id);

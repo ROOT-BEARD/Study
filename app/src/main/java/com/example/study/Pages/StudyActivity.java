@@ -23,8 +23,8 @@ import java.util.List;
 
 public class StudyActivity extends AppCompatActivity {
 
-    private String setId;
-    private TextView frontText, progressText;
+    private String setId, setName;
+    private TextView frontText, progressText, setNameText;
     private Button skipButton;
     private FrameLayout loadingFrame;
     private List<Database.Card> setCards = new ArrayList<>();
@@ -45,14 +45,18 @@ public class StudyActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.study_page);
-        setId = getIntent().getStringExtra("setId");
+        setId = getIntent().getStringExtra("SetId");
+        setName = getIntent().getStringExtra("SetName");
 
         Toast.makeText(this, "Set Id: " + setId, Toast.LENGTH_SHORT).show();
         frontText = findViewById(R.id.textViewFront);
         progressText = findViewById(R.id.textProgress);
+        setNameText = findViewById(R.id.textSetName);
         skipButton = findViewById(R.id.buttonSkip);
         loadingFrame = findViewById(R.id.frameLoadingScreen);
         loadingFrame.setVisibility(View.VISIBLE);
+
+        setNameText.setText(setName);
 
         cardService.getCards(setId, new CardService.onCardCallback() {
             @Override
@@ -160,6 +164,7 @@ public class StudyActivity extends AppCompatActivity {
         intent.putExtra("setId", setId);
         intent.putExtra("seconds", seconds);
         intent.putExtra("totalCards", total);
+        intent.putExtra("SetName", setName);
         startActivity(intent);
         finish();
     }

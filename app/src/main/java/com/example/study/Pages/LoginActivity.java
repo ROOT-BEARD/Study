@@ -20,7 +20,6 @@ public class LoginActivity extends AppCompatActivity {
     private EditText passwordInput;
     private Button loginButton;
     private TextView registerLink;
-
     private AuthService authService;
 
     @Override

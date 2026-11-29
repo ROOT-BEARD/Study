@@ -20,6 +20,7 @@ import com.example.study.Database.Database;
 import com.example.study.R;
 import com.example.study.Services.CardService;
 import com.example.study.Adapters.cardOverviewAdapter;
+import com.example.study.Services.SetService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,12 +29,15 @@ public class CardOverviewActivity extends AppCompatActivity {
 
 
     private List<Database.Card> setCards = new ArrayList<>();
-    private Button studyButton, newCardButton, confirmAddButton;
+    private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton;
     private EditText frontText, backText;
     private ConstraintLayout cardPopup;
     private CardService cardService = new CardService();
+    private SetService setService = new SetService();
     private TextView setNameText;
+    private View backgroundTint;
 
+    private Database.Card selectedCard;
     private String setId, setName;
 
     @Override
@@ -55,6 +59,9 @@ public class CardOverviewActivity extends AppCompatActivity {
     }
 
     private void setListeners(){
+        backButton = findViewById(R.id.buttonBack);
+        backgroundTint = findViewById(R.id.viewBackgroundTint);
+        confirmUpdateButton = findViewById(R.id.buttonConfirmUpdate);
         setNameText = findViewById(R.id.textSetName);
         cardPopup = findViewById(R.id.constraintCardPopup);
         confirmAddButton = findViewById(R.id.buttonConfirmAdd);
@@ -62,32 +69,97 @@ public class CardOverviewActivity extends AppCompatActivity {
         frontText = findViewById(R.id.editTextFront);
         backText = findViewById(R.id.editTextBack);
         newCardButton = findViewById(R.id.buttonNewCard);
+        deleteButton = findViewById(R.id.buttonDelete);
+        deleteSetButton = findViewById(R.id.buttonDeleteSet);
+
+        deleteSetButton.setOnClickListener(v->handleDeleteSet());
+
+        backgroundTint.setOnClickListener(v->closePopup());
+
+
         studyButton.setOnClickListener(v -> {
             Intent intent = new Intent(CardOverviewActivity.this, StudyActivity.class);
-            intent.putExtra("setId", setId);
+            intent.putExtra("SetId", setId);
+            intent.putExtra("SetName", setName);
             startActivity(intent);
+            finish();
         });
 
         newCardButton.setOnClickListener(v -> {
-            cardPopup.setVisibility(View.VISIBLE);
+            openPopup(false);
         });
 
-        confirmAddButton.setOnClickListener(v->handleConfirm());
+        backButton.setOnClickListener(v->handleBack());
+        deleteButton.setOnClickListener(v->handleDelete());
+        confirmUpdateButton.setOnClickListener(v->handleUpdate());
+        confirmAddButton.setOnClickListener(v->handleAdd());
     }
 
-    private void handleConfirm() {
+    private void handleBack() {
+        Intent intent = new Intent(CardOverviewActivity.this, SetOverviewActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    private void handleDeleteSet() {
+        Intent intent = new Intent(CardOverviewActivity.this, SetOverviewActivity.class);
+        startActivity(intent);
+        setService.deleteSet(setId);
+        finish();
+    }
+
+    private void handleDelete(){
+        closePopup();
+        if(selectedCard == null) return;
+
+        cardService.deleteCard(selectedCard.id);
+        getCards();
+        selectedCard = null;
+    }
+
+    private void handleUpdate(){
+        if(selectedCard == null) return;
+
+        selectedCard.front = frontText.getText().toString();
+        selectedCard.back = backText.getText().toString();
+
+        cardService.updateCard(selectedCard);
+
+        getCards();
+
+        closePopup();
+
+        selectedCard = null;
+    }
+
+    private void handleAdd() {
         if(frontText.getText().toString().isEmpty() || frontText.getText().toString().isEmpty()){
             return;
         }
-
         Database.Card newCard = new Database.Card(frontText.getText().toString(), backText.getText().toString(), setId);
         cardService.addCard(newCard);
+        getCards();
 
-        cardPopup.setVisibility(View.GONE);
+        closePopup();
+    }
+
+    private void closePopup(){
         frontText.setText(null);
         backText.setText(null);
+        cardPopup.setVisibility(View.GONE);
+        confirmAddButton.setVisibility(View.GONE);
+        confirmUpdateButton.setVisibility(View.GONE);
+        backgroundTint.setVisibility(View.GONE);
+    }
 
-        getCards();
+    private void openPopup(boolean update){
+        cardPopup.setVisibility(View.VISIBLE);
+        backgroundTint.setVisibility(View.VISIBLE);
+        if(update){
+            confirmUpdateButton.setVisibility(View.VISIBLE);
+        }else{
+            confirmAddButton.setVisibility(View.VISIBLE);
+        }
     }
 
     private void getCards(){
@@ -99,7 +171,15 @@ public class CardOverviewActivity extends AppCompatActivity {
                 RecyclerView recyclerView = findViewById(R.id.recycler_view_cards);
                 recyclerView.setLayoutManager(new LinearLayoutManager(CardOverviewActivity.this));
 
-                cardOverviewAdapter adapter = new cardOverviewAdapter(setCards);
+                cardOverviewAdapter adapter = new cardOverviewAdapter(setCards, new cardOverviewAdapter.OnCardClickListener() {
+                    @Override
+                    public void onCardClick(Database.Card card, int position) {
+                        frontText.setText(card.front);
+                        backText.setText(card.back);
+                        openPopup(true);
+                        selectedCard = card;
+                    }
+                });
                 recyclerView.setAdapter(adapter);
             }
         });

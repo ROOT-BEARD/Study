@@ -40,14 +40,29 @@
         app:layout_constraintEnd_toEndOf="parent"
         />
 
+    <View
+        android:id="@+id/viewBackgroundTint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#69000000"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"/>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintAddPopover"
         android:layout_width="match_parent"
         android:padding="25dp"
         android:layout_height="0dp"
         android:background="@drawable/background_popover"
+        android:backgroundTint="@color/white"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintHeight_percent="0.6"
         android:visibility="gone"
         >

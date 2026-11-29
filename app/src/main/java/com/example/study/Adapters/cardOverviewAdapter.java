@@ -17,8 +17,15 @@ public class cardOverviewAdapter extends RecyclerView.Adapter<cardOverviewAdapte
 
     private final List<Database.Card> cardList;
 
-    public cardOverviewAdapter(List<Database.Card> cardList) {
+    public interface OnCardClickListener {
+        void onCardClick(Database.Card card, int position);
+    }
+
+    private final OnCardClickListener listener;
+
+    public cardOverviewAdapter(List<Database.Card> cardList, OnCardClickListener listener){
         this.cardList = cardList;
+        this.listener = listener;
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -44,6 +51,12 @@ public class cardOverviewAdapter extends RecyclerView.Adapter<cardOverviewAdapte
         Database.Card curCard = cardList.get(position);
         holder.frontText.setText(curCard.front);
         holder.backText.setText(curCard.back);
+
+        holder.itemView.setOnClickListener(v->{
+            if(listener != null){
+                listener.onCardClick(curCard, holder.getAdapterPosition());
+            }
+        });
 
         return;
     }
