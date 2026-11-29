@@ -5,7 +5,4 @@
     <string name="_session_default">25:00</string>
     <string name="_timer_start">Start</string>
     <string name="_timer_pause">Pause</string>
-    <string name="timer_resume">Resume</string>
-    <string name="current_study_streak">Current Study Streak</string>
-    <string name="statistics">Statistics</string>
 </resources>

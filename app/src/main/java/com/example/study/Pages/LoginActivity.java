@@ -1,10 +1,4 @@
-<<<<<<< HEAD:app/src/main/java/com/example/study/Pages/LoginActivity.java
-
 package com.example.study.Pages;
-=======
-package com.example.study;
->>>>>>> origin/feature/auth-statistics:app/src/main/java/com/example/study/LoginActivity.java
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -16,11 +10,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.study.R;
-<<<<<<< HEAD:app/src/main/java/com/example/study/Pages/LoginActivity.java
 import com.example.study.Services.AuthService;
-=======
-import com.example.study.AuthService;
->>>>>>> origin/feature/auth-statistics:app/src/main/java/com/example/study/LoginActivity.java
 
 public class LoginActivity extends AppCompatActivity {
 

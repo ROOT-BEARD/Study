@@ -2,24 +2,16 @@ package com.example.study.Pages;
 
 import android.content.Intent;
 import android.os.Bundle;
-<<<<<<< HEAD:app/src/main/java/com/example/study/Pages/MainActivity.java
 import android.widget.Button;
-=======
 import android.view.View;
-import android.widget.Button;
 import android.widget.Toast;
->>>>>>> origin/feature/auth-statistics:app/src/main/java/com/example/study/MainActivity.java
 
 import androidx.appcompat.app.AppCompatActivity;
 
-<<<<<<< HEAD:app/src/main/java/com/example/study/Pages/MainActivity.java
 import com.example.study.R;
-
-public class MainActivity extends AppCompatActivity {
-
-=======
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -32,7 +24,6 @@ public class MainActivity extends AppCompatActivity {
     private Button buttonAuth;
     private Button btnTimer;
 
->>>>>>> origin/feature/auth-statistics:app/src/main/java/com/example/study/MainActivity.java
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,7 +49,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-<<<<<<< HEAD:app/src/main/java/com/example/study/Pages/MainActivity.java
         Button statsButton = findViewById(R.id.stats_button);
         Button timerButton = findViewById(R.id.timer_button);
         Button setsButton = findViewById(R.id.sets_button);
@@ -70,7 +60,6 @@ public class MainActivity extends AppCompatActivity {
     }
     private void openScreen(Class<?> destination) {
         startActivity(new Intent(this, destination));
-=======
         // Firebase logout
         btnLogout.setOnClickListener(v -> {
             firebaseAuth.signOut();
@@ -139,7 +128,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         updateAuthButtons();
->>>>>>> origin/feature/auth-statistics:app/src/main/java/com/example/study/MainActivity.java
     }
 
     @Override
