@@ -1,8 +1,10 @@
 package com.example.study.Pages;
 
 import android.content.Intent;
+import android.icu.util.LocaleData;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -10,14 +12,27 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.study.Database.Database;
 import com.example.study.R;
+import com.example.study.Services.AuthService;
+import com.example.study.Services.CardService;
+import com.example.study.Services.SessionService;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 public class CompleteActivity extends AppCompatActivity {
 
-    Button continueButton;
+    Button continueButton, retryButton;
+    TextView totalText, timeText, percentText;
+    String setId, setName, timeString;
+    int total, score;
+
+    private SessionService sessionService = new SessionService();
+    private AuthService authService = new AuthService();
 
     List<String> learned = new ArrayList<>();
 
@@ -32,14 +47,55 @@ public class CompleteActivity extends AppCompatActivity {
             return insets;
         });
 
+        total = getIntent().getIntExtra("totalCards", 0);
+        learned = getIntent().getStringArrayListExtra("learned");
+        setId = getIntent().getStringExtra("setId");
+        setName = getIntent().getStringExtra("SetName");
+        percentText = findViewById(R.id.textPercent);
+        CardService.markLearnedCards(learned);
+
         continueButton = findViewById(R.id.buttonContinue);
+        retryButton = findViewById(R.id.buttonRetry);
+        totalText = findViewById(R.id.textviewTotal);
+        timeText = findViewById(R.id.textTime);
+
+
+
         continueButton.setOnClickListener((e)->{
-            Intent intent = new Intent(this, MainActivity.class);
+            Intent intent = new Intent(this, CardOverviewActivity.class);
+            intent.putExtra("SetId", setId);
+            intent.putExtra("SetName", setName);
+            startActivity(intent);
+            finish();
+        });
+        retryButton.setOnClickListener((e)->{
+            Intent intent = new Intent(this, StudyActivity.class);
+            intent.putExtra("setId", setId);
             startActivity(intent);
         });
+        getTime();
+        getScore();
 
-        learned = getIntent().getStringArrayListExtra("learned");
-        //CardService.markLearnedCards(learned);
+        percentText.setText(Integer.toString(score) + "%");
+        totalText.setText((learned.size()) + "/" + total);
 
+        Date date = Calendar.getInstance().getTime();
+
+        Database.Session newSession = new Database.Session(authService.getCurrentUser().getUid(), setId, Integer.toString(score), date.toString());
+        sessionService.addSession(newSession);
+    }
+
+    private void getScore() {
+        score = Math.round(((float)learned.size()/total) * 100);
+    }
+
+    private void getTime(){
+        int seconds = getIntent().getIntExtra("seconds", 0);
+        int minutes = seconds / 60;
+        seconds = seconds % 60;
+
+        timeString = String.format("%02d:%02d", minutes, seconds);
+
+        timeText.setText(timeString);
     }
 }

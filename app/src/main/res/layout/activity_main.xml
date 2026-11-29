@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Pages.MainActivity">
-
-    <Button
-        android:id="@+id/buttonAuth"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
-        android:text="AUTH"
-        />
 
     <Button
         android:id="@+id/stats_button"
@@ -47,7 +41,7 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
-        android:id="@+id/study_button"
+        android:id="@+id/buttonAuth"
         app:backgroundTint="@null"
         android:layout_width="150dp"
         android:layout_height="150dp"
@@ -56,7 +50,7 @@
         android:background="@drawable/rounded_button"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
-        android:text="STUDY"
+        android:text="AUTH"
         android:textAlignment="center"
         android:textAppearance="@style/TextAppearance.AppCompat.Display1"
         app:layout_constraintBottom_toTopOf="@+id/stats_button"
@@ -82,14 +76,101 @@
         android:id="@+id/textView"
         android:layout_width="302dp"
         android:layout_height="60dp"
+<<<<<<< HEAD
         android:layout_marginStart="54dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="55dp"
+=======
+        android:layout_marginTop="16dp"
+>>>>>>> origin/feature/auth-statistics
         android:text="BookWorm"
         android:textAlignment="center"
         android:textAppearance="@style/TextAppearance.AppCompat.Display2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Authentication button -->
+    <Button
+        android:id="@+id/buttonAuth"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="16dp"
+        android:text="AUTH"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView" />
+
+    <!-- Logout button -->
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="16dp"
+        android:text="LOG OUT"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView" />
+
+    <!-- Study -->
+    <Button
+        android:id="@+id/study_button"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/rounded_button"
+        android:backgroundTint="@null"
+        android:text="STUDY"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+        app:layout_constraintBottom_toTopOf="@id/stats_button"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Sets -->
+    <Button
+        android:id="@+id/sets_button"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/rounded_button"
+        android:backgroundTint="@null"
+        android:text="SETS"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+        app:layout_constraintBottom_toTopOf="@id/timer_button"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Statistics -->
+    <Button
+        android:id="@+id/stats_button"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="38dp"
+        android:background="@drawable/rounded_button"
+        android:backgroundTint="@null"
+        android:text="STATS"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Timer -->
+    <Button
+        android:id="@+id/timer_button"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginBottom="38dp"
+        android:background="@drawable/rounded_button"
+        android:backgroundTint="@null"
+        android:text="TIMER"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Display1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

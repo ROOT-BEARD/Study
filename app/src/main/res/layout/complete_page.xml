@@ -45,9 +45,20 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
             <TextView
+                android:id="@+id/textviewTotal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="8/10"
+                android:layout_marginBottom="3dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                />
+            <TextView
+                android:id="@+id/textPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="80%"
                 android:layout_marginBottom="3dp"
                 android:textSize="20sp"
                 android:textStyle="bold"

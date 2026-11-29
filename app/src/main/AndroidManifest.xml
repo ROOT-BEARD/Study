@@ -21,7 +21,6 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -35,16 +34,20 @@
             android:name=".Pages.CompleteActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+
         <activity
             android:name=".Pages.LoginActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"/>
+
         <activity
             android:name=".Pages.RegisterActivity"
             android:exported="false" />
 
+
         <service
-            android:name=".Services.TimerService"
+            android:name=".TimerService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse">
@@ -53,10 +56,6 @@
                 android:value="User-started Pomodoro timer with an ongoing countdown notification" />
         </service>
 
-        <activity
-            android:name=".Pages.StatsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
