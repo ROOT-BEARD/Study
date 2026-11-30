@@ -53,11 +53,12 @@ public class CompleteActivity extends AppCompatActivity {
         setName = getIntent().getStringExtra("SetName");
         //mark the learned cards
         CardService.markLearnedCards(learned);
-
-        getTime();
         getScore();
 
+        setUiComponents();
+
         addSession();
+        getTime();
     }
 
     //adds the session to the database
@@ -92,7 +93,7 @@ public class CompleteActivity extends AppCompatActivity {
         //restart the study activity
         retryButton.setOnClickListener((e)->{
             Intent intent = new Intent(this, StudyActivity.class);
-            intent.putExtra("setId", setId);
+            intent.putExtra("SetId", setId);
             startActivity(intent);
         });
     }
