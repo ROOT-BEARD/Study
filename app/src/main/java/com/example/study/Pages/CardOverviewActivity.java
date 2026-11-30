@@ -50,13 +50,14 @@ public class CardOverviewActivity extends AppCompatActivity {
         });
         setId = getIntent().getStringExtra("SetId");
         setName = getIntent().getStringExtra("SetName");
-        setListeners();
+        setUiComponents();
         getCards();
 
         setNameText.setText(setName);
     }
 
-    private void setListeners(){
+    //connects to the xml layout, and sets onclick listeners
+    private void setUiComponents(){
         backButton = findViewById(R.id.buttonBack);
         backgroundTint = findViewById(R.id.viewBackgroundTint);
         confirmUpdateButton = findViewById(R.id.buttonConfirmUpdate);
@@ -73,8 +74,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         deleteSetButton.setOnClickListener(v->handleDeleteSet());
 
         backgroundTint.setOnClickListener(v->closePopup());
-
-
+        //when pressed start the study activity
         studyButton.setOnClickListener(v -> {
             Intent intent = new Intent(CardOverviewActivity.this, StudyActivity.class);
             intent.putExtra("SetId", setId);
@@ -82,7 +82,7 @@ public class CardOverviewActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
-
+        //when clicked, open the card in add mode
         newCardButton.setOnClickListener(v -> {
             openPopup(false);
         });
@@ -93,19 +93,20 @@ public class CardOverviewActivity extends AppCompatActivity {
         confirmAddButton.setOnClickListener(v->handleAdd());
     }
 
+    //takes the user to the set over view activity
     private void handleBack() {
         Intent intent = new Intent(CardOverviewActivity.this, SetOverviewActivity.class);
         startActivity(intent);
         finish();
     }
-
+    //deletes the set and goes back to the set over view activity
     private void handleDeleteSet() {
         Intent intent = new Intent(CardOverviewActivity.this, SetOverviewActivity.class);
         startActivity(intent);
         setService.deleteSet(setId);
         finish();
     }
-
+    //deletes the currently selected card
     private void handleDelete(){
         closePopup();
         if(selectedCard == null) return;
@@ -114,7 +115,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         getCards();
         selectedCard = null;
     }
-
+    //updates the currently selected card
     private void handleUpdate(){
         if(selectedCard == null) return;
 
@@ -129,7 +130,7 @@ public class CardOverviewActivity extends AppCompatActivity {
 
         selectedCard = null;
     }
-
+    // adds a new card
     private void handleAdd() {
         if(frontText.getText().toString().isEmpty() || frontText.getText().toString().isEmpty()){
             return;
@@ -140,7 +141,7 @@ public class CardOverviewActivity extends AppCompatActivity {
 
         closePopup();
     }
-
+    //resets text, and hides popup and background tint
     private void closePopup(){
         frontText.setText(null);
         backText.setText(null);
@@ -149,7 +150,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         confirmUpdateButton.setVisibility(View.GONE);
         backgroundTint.setVisibility(View.GONE);
     }
-
+    //opens the popup, with either the update or add button visible based on update boolean
     private void openPopup(boolean update){
         cardPopup.setVisibility(View.VISIBLE);
         backgroundTint.setVisibility(View.VISIBLE);
@@ -160,18 +161,22 @@ public class CardOverviewActivity extends AppCompatActivity {
         }
     }
 
+    //gets the cards belonging to the current set id
     private void getCards(){
         cardService.getCards(setId, new CardService.onCardCallback() {
+            //calls when the cards are loaded
             @Override
             public void onLoaded(List<Database.Card> cards) {
+                //set the card list = to the fetched cards
                 setCards = cards;
-
+                //set up recycler view
                 RecyclerView recyclerView = findViewById(R.id.recycler_view_cards);
                 recyclerView.setLayoutManager(new LinearLayoutManager(CardOverviewActivity.this));
-
                 cardOverviewAdapter adapter = new cardOverviewAdapter(setCards, new cardOverviewAdapter.OnCardClickListener() {
+                    //onclick for each card
                     @Override
                     public void onCardClick(Database.Card card, int position) {
+                        //set the edit text to the cards text, set as selected card, and open popup
                         frontText.setText(card.front);
                         backText.setText(card.back);
                         openPopup(true);
