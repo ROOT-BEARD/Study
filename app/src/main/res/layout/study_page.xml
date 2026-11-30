@@ -30,12 +30,11 @@
             android:text="10/10"
             android:gravity="center"
             />
-
         <TextView
-            android:id="@+id/textViewFront"
+            android:id="@+id/textViewContent"
             android:padding="10dp"
-            android:layout_width="300dp"
-            android:layout_height="300dp"
+            android:layout_width="350dp"
+            android:layout_height="350dp"
             android:background="@drawable/background"
             android:gravity="center"
             android:text="FRONT"

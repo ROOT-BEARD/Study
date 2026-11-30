@@ -46,21 +46,42 @@ public class CompleteActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        //gets the passed in intent extras
         total = getIntent().getIntExtra("totalCards", 0);
         learned = getIntent().getStringArrayListExtra("learned");
         setId = getIntent().getStringExtra("setId");
         setName = getIntent().getStringExtra("SetName");
-        percentText = findViewById(R.id.textPercent);
+        //mark the learned cards
         CardService.markLearnedCards(learned);
 
+        getTime();
+        getScore();
+
+        addSession();
+    }
+
+    //adds the session to the database
+    private void addSession(){
+        Date date = Calendar.getInstance().getTime();
+        Database.Session newSession = new Database.Session(authService.getCurrentUser().getUid(), setId, Integer.toString(score), date.toString());
+        sessionService.addSession(newSession);
+    }
+
+    //gets the components from the xml and sets up on click listeners
+    private void setUiComponents() {
+        percentText = findViewById(R.id.textPercent);
         continueButton = findViewById(R.id.buttonContinue);
         retryButton = findViewById(R.id.buttonRetry);
         totalText = findViewById(R.id.textviewTotal);
         timeText = findViewById(R.id.textTime);
+        //set the percent text and the learned text
+        percentText.setText(Integer.toString(score) + "%");
+        totalText.setText((learned.size()) + "/" + total);
 
 
+        //set on click listeners
 
+        //continue button, take you back to the overview
         continueButton.setOnClickListener((e)->{
             Intent intent = new Intent(this, CardOverviewActivity.class);
             intent.putExtra("SetId", setId);
@@ -68,34 +89,29 @@ public class CompleteActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+        //restart the study activity
         retryButton.setOnClickListener((e)->{
             Intent intent = new Intent(this, StudyActivity.class);
             intent.putExtra("setId", setId);
             startActivity(intent);
         });
-        getTime();
-        getScore();
-
-        percentText.setText(Integer.toString(score) + "%");
-        totalText.setText((learned.size()) + "/" + total);
-
-        Date date = Calendar.getInstance().getTime();
-
-        Database.Session newSession = new Database.Session(authService.getCurrentUser().getUid(), setId, Integer.toString(score), date.toString());
-        sessionService.addSession(newSession);
     }
 
+    //gets the score, (learn cards/total cards) * 100
     private void getScore() {
         score = Math.round(((float)learned.size()/total) * 100);
     }
 
+    //get the time
     private void getTime(){
+        //get the second from the intent
         int seconds = getIntent().getIntExtra("seconds", 0);
+        //get the time in minutes and seconds
         int minutes = seconds / 60;
         seconds = seconds % 60;
-
+        //format a time string
         timeString = String.format("%02d:%02d", minutes, seconds);
-
+        //set the time text
         timeText.setText(timeString);
     }
 }

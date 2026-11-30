@@ -52,53 +52,72 @@ public class SetOverviewActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //get the current user
+        user = authService.getCurrentUser();
+        //set up ui and get sets
+        setUiComponents();
+        getSets();
+    }
 
+    //gets the components from the xml and sets up on click listeners
+    private void setUiComponents() {
         backgroundTint = findViewById(R.id.viewBackgroundTint);
         addButton = findViewById(R.id.buttonAdd);
         createButton = findViewById(R.id.buttonCreate);
         popOver = findViewById(R.id.constraintAddPopover);
         nameText = findViewById(R.id.editTextName);
 
+        //set on click listeners
         addButton.setOnClickListener(v->openPopOver());
-
         backgroundTint.setOnClickListener(v->closePopOver());
-
         createButton.setOnClickListener(v->handleAddSet());
-
-        user = authService.getCurrentUser();
-        getSets();
     }
-
+    //adds a set
     private void handleAddSet() {
+        //if user is not signed in, display error message and return
         if(user == null){
             displayMessage("MUST SIGN IN TO CREATE SET");
             return;
         }
+        //if the inputted name is not empty, add the set to the database
         if(!nameText.getText().toString().isEmpty()){
-            Database.Set newSet = new Database.Set(nameText.getText().toString(), user.getUid());
+            Database.Set newSet = new Database.Set(nameText.getText().toString().trim(), user.getUid());
             setService.addSet(newSet);
         }
+        //close the popover
         closePopOver();
+        // get the updated list of sets
         getSets();
     }
 
+    //sets the visibility of the popover and background tint to gone
     private void closePopOver() {
         backgroundTint.setVisibility(View.GONE);
         popOver.setVisibility(View.GONE);
     }
 
+    //sets the visibility of the popover and background tint to visible
     private void openPopOver() {
         backgroundTint.setVisibility(View.VISIBLE);
         popOver.setVisibility(View.VISIBLE);
     }
 
+    //displays a toast message with the passed in message string
     private void displayMessage(String message){
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
+
+    //get the sets
     private void getSets(){
+        // return if there are no user
         if(user == null) return;
+        // get the sets by the users id
         setService.getSets(user.getUid(), new SetService.onSetCallback() {
+            /*
+            * when the sets are loaded, get the recyclerView, set it to grid with a span of 2,
+            * and create an adapter instance for the setOverview
+            * */
             @Override
             public void onLoaded(List<Database.Set> sets) {
                 setList = sets;
@@ -107,15 +126,20 @@ public class SetOverviewActivity extends AppCompatActivity {
                 recyclerView.setLayoutManager(new GridLayoutManager(SetOverviewActivity.this, 2));
 
                 setOverviewAdapter adapter = new setOverviewAdapter(setList, new setOverviewAdapter.OnSetClickListener() {
+                    //set the onclick listener for each card
                     @Override
                     public void onSetClick(Database.Set set, int position) {
+                        //create a cardOverviewActivity intent
                         Intent intent = new Intent(getApplicationContext(), CardOverviewActivity.class);
+                        //put the set id and name as extra
                         intent.putExtra("SetId", set.id);
                         intent.putExtra("SetName", set.set_name);
+                        //start the new activity, and finish this one
                         startActivity(intent);
                         finish();
                     }
                 });
+                //set the adapter for the recycler view
                 recyclerView.setAdapter(adapter);
             }
         });

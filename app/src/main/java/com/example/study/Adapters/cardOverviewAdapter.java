@@ -15,29 +15,38 @@ import java.util.List;
 
 public class cardOverviewAdapter extends RecyclerView.Adapter<cardOverviewAdapter.ViewHolder> {
 
+    //list of cards
     private final List<Database.Card> cardList;
 
+    //used to call a function when the card is clicked
     public interface OnCardClickListener {
+        //when clicked, onCardClick will pass in the clicked card and it's position
         void onCardClick(Database.Card card, int position);
     }
 
+    //create the card click listener
     private final OnCardClickListener listener;
 
+    //constructor
     public cardOverviewAdapter(List<Database.Card> cardList, OnCardClickListener listener){
         this.cardList = cardList;
         this.listener = listener;
     }
 
+    //the recycler view holder class
     public static class ViewHolder extends RecyclerView.ViewHolder {
+        // each card has front and back text, gets the textview for both
         TextView frontText, backText;
+
+        //constructor
         public ViewHolder(@NonNull View view){
             super(view);
-
             frontText = view.findViewById(R.id.textViewFront);
             backText = view.findViewById(R.id.textViewBack);
         }
     }
 
+    //inflate the viewHolder
     @NonNull
     @Override
     public cardOverviewAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -46,12 +55,15 @@ public class cardOverviewAdapter extends RecyclerView.Adapter<cardOverviewAdapte
         return new ViewHolder(view);
     }
 
+    //when it is bound
     @Override
     public void onBindViewHolder(@NonNull cardOverviewAdapter.ViewHolder holder, int position) {
+        //set the text to the current card
         Database.Card curCard = cardList.get(position);
         holder.frontText.setText(curCard.front);
         holder.backText.setText(curCard.back);
 
+        //set the onclick listener for the card
         holder.itemView.setOnClickListener(v->{
             if(listener != null){
                 listener.onCardClick(curCard, holder.getAdapterPosition());
@@ -61,6 +73,7 @@ public class cardOverviewAdapter extends RecyclerView.Adapter<cardOverviewAdapte
         return;
     }
 
+    // returns the size of the cardlist
     @Override
     public int getItemCount() {
         return cardList == null ? 0 : cardList.size();

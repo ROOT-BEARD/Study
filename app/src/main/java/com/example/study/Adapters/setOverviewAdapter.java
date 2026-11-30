@@ -17,29 +17,32 @@ import java.util.List;
 
 public class setOverviewAdapter extends RecyclerView.Adapter<setOverviewAdapter.ViewHolder> {
 
+    //list of sets
     private final List<Database.Set> setList;
 
+    //function to call when set card is clicked
     public interface OnSetClickListener {
         void onSetClick(Database.Set set, int position);
     }
-
+    //create a set click listener
     private final OnSetClickListener listener;
-
+    //constructor
     public setOverviewAdapter(List<Database.Set> setList, OnSetClickListener listener) {
         this.listener = listener;
         this.setList = setList;
     }
-
+    //view holder class
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView frontText, backText;
+        //the title of the set
+        TextView frontText;
         public ViewHolder(@NonNull View view){
             super(view);
 
             frontText = view.findViewById(R.id.textViewFront);
-            backText = view.findViewById(R.id.textViewBack);
         }
     }
 
+    //inflates the overview adapter
     @NonNull
     @Override
     public setOverviewAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -47,19 +50,20 @@ public class setOverviewAdapter extends RecyclerView.Adapter<setOverviewAdapter.
                 .inflate(R.layout.set_overview, parent, false);
         return new ViewHolder(view);
     }
-
+    //runs when bound
     @Override
     public void onBindViewHolder(@NonNull setOverviewAdapter.ViewHolder holder, int position) {
+        //set the title of the set card
         Database.Set curSet = setList.get(position);
         holder.frontText.setText(curSet.set_name);
-
+        //sets up the listener
         holder.itemView.setOnClickListener(v->{
             if(listener != null){
                 listener.onSetClick(curSet, holder.getAdapterPosition());
             }
         });
     }
-
+    //returns the number of sets in setList
     @Override
     public int getItemCount() {
         return setList == null ? 0 : setList.size();

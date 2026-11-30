@@ -3,12 +3,18 @@ package com.example.study.Database;
 import com.google.firebase.firestore.DocumentId;
 import com.google.firebase.firestore.PropertyName;
 
-import java.sql.Struct;
+/*
+* holds classes for different item types that will be
+* present in the database, including: cards, sets, learned, and sessions
+* */
 
 public class Database {
+    //card class
     public static class Card {
+        //documentId means it is the id of the document in Firebase
         @DocumentId
         public String id;
+        //property name is how it appears in firebase
         @PropertyName("Front")
         public String front;
         @PropertyName("Back")
@@ -19,6 +25,7 @@ public class Database {
         // firebase needs a no argument constructor
         public Card(){}
 
+        /*constructor to use when the id is known, good for when you fetch a card*/
         public Card(String id, String front, String back, String setId){
             this.id = id;
             this.front = front;
@@ -33,7 +40,7 @@ public class Database {
             this.setId = setId;
         }
     }
-
+    //set class
     public static class Set {
         @DocumentId
         public String id;
@@ -42,6 +49,7 @@ public class Database {
         @PropertyName("UID")
         public String uid;
 
+        //no argument constructor for firebase
         public Set() {}
 
         public Set(String set_name, String uid){
@@ -55,7 +63,7 @@ public class Database {
             this.uid = uid;
         }
     }
-
+    //learned class
     public static class Learned {
         @DocumentId
         public String id;
@@ -64,6 +72,7 @@ public class Database {
         @PropertyName("Card_id")
         public String card_id;
 
+        //no argument constructor for firebase
         public Learned() {}
 
         public Learned(String user_id, String card_id){
@@ -77,7 +86,7 @@ public class Database {
             this.user_id = user_id;
         }
     }
-
+    //session class
     public static class Session {
         @DocumentId
         public String id;
@@ -90,6 +99,7 @@ public class Database {
         @PropertyName("Created_at")
         public String created_at;
 
+        //no argument constructor for firebase
         public Session() {}
 
         public Session(String user_id, String set_id, String score, String created_at){

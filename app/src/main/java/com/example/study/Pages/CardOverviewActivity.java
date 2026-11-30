@@ -27,7 +27,6 @@ import java.util.List;
 
 public class CardOverviewActivity extends AppCompatActivity {
 
-
     private List<Database.Card> setCards = new ArrayList<>();
     private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton;
     private EditText frontText, backText;
@@ -36,7 +35,6 @@ public class CardOverviewActivity extends AppCompatActivity {
     private SetService setService = new SetService();
     private TextView setNameText;
     private View backgroundTint;
-
     private Database.Card selectedCard;
     private String setId, setName;
 
