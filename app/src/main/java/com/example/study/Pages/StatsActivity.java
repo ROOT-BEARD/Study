@@ -52,7 +52,7 @@ public class StatsActivity extends AppCompatActivity {
         String userId = auth.getCurrentUser().getUid();
 
         db.collection(SESSIONS_COLLECTION)
-                .whereEqualTo("user_id", userId)
+                .whereEqualTo("UID", userId)
                 .get()
                 .addOnSuccessListener(snapshot -> {
                     Set<Long> studyDays = new TreeSet<>();
@@ -60,7 +60,7 @@ public class StatsActivity extends AppCompatActivity {
 
                     for (DocumentSnapshot document : snapshot.getDocuments()) {
                         Timestamp createdAt =
-                                document.get("created_at", Timestamp.class);
+                                document.get("Created_at", Timestamp.class);
 
                         if (createdAt == null) {
                             continue;
