@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import com.google.firebase.Timestamp;
 
 public class CompleteActivity extends AppCompatActivity {
 
@@ -62,9 +63,18 @@ public class CompleteActivity extends AppCompatActivity {
     }
 
     //adds the session to the database
-    private void addSession(){
-        Date date = Calendar.getInstance().getTime();
-        Database.Session newSession = new Database.Session(authService.getCurrentUser().getUid(), setId, Integer.toString(score), date.toString());
+    private void addSession() {
+        if (authService.getCurrentUser() == null) {
+            return; // Or show an error / require login
+        }
+
+        Database.Session newSession = new Database.Session(
+                authService.getCurrentUser().getUid(),
+                setId,
+                Integer.toString(score),
+                Timestamp.now()
+        );
+
         sessionService.addSession(newSession);
     }
 
