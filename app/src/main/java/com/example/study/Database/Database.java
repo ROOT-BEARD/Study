@@ -21,23 +21,27 @@ public class Database {
         public String back;
         @PropertyName("Set_id")
         public String setId;
+        @PropertyName("Learned")
+        public boolean learned;
 
         // firebase needs a no argument constructor
         public Card(){}
 
         /*constructor to use when the id is known, good for when you fetch a card*/
-        public Card(String id, String front, String back, String setId){
+        public Card(String id, String front, String back, String setId, boolean learned){
             this.id = id;
             this.front = front;
             this.back = back;
             this.setId = setId;
+            this.learned = learned;
         }
 
         // used for when making a card without a known id
-        public Card(String front, String back, String setId){
+        public Card(String front, String back, String setId, boolean learned){
             this.front = front;
             this.back = back;
             this.setId = setId;
+            this.learned = learned;
         }
     }
     //set class
@@ -63,29 +67,33 @@ public class Database {
             this.uid = uid;
         }
     }
-    //learned class
-    public static class Learned {
-        @DocumentId
-        public String id;
-        @PropertyName("UID")
-        public String user_id;
-        @PropertyName("Card_id")
-        public String card_id;
-
-        //no argument constructor for firebase
-        public Learned() {}
-
-        public Learned(String user_id, String card_id){
-            this.card_id = card_id;
-            this.user_id = user_id;
-        }
-
-        public Learned(String id, String user_id, String card_id){
-            this.id = id;
-            this.card_id = card_id;
-            this.user_id = user_id;
-        }
-    }
+//    //learned class
+//    public static class Learned {
+//        @DocumentId
+//        public String id;
+//        @PropertyName("UID")
+//        public String user_id;
+//        @PropertyName("Card_id")
+//        public String card_id;
+//        @PropertyName("Set_id")
+//        public String set_id;
+//
+//        //no argument constructor for firebase
+//        public Learned() {}
+//
+//        public Learned(String user_id, String set_id, String card_id){
+//            this.card_id = card_id;
+//            this.set_id = set_id;
+//            this.user_id = user_id;
+//        }
+//
+//        public Learned(String id, String user_id, String set_id, String card_id){
+//            this.id = id;
+//            this.card_id = card_id;
+//            this.set_id = set_id;
+//            this.user_id = user_id;
+//        }
+//    }
     //session class
     public static class Session {
         @DocumentId

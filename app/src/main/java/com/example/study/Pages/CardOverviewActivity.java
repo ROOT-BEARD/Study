@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.study.Database.Database;
 import com.example.study.R;
+import com.example.study.Services.AuthService;
 import com.example.study.Services.CardService;
 import com.example.study.Adapters.cardOverviewAdapter;
 import com.example.study.Services.SetService;
@@ -33,7 +34,8 @@ public class CardOverviewActivity extends AppCompatActivity {
     private ConstraintLayout cardPopup;
     private CardService cardService = new CardService();
     private SetService setService = new SetService();
-    private TextView setNameText;
+    private AuthService authService = new AuthService();
+    private TextView setNameText, cardCountText, larnedCountText;
     private View backgroundTint;
     private Database.Card selectedCard;
     private String setId, setName;
@@ -50,6 +52,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         });
         setId = getIntent().getStringExtra("SetId");
         setName = getIntent().getStringExtra("SetName");
+
         setUiComponents();
         getCards();
 
@@ -58,6 +61,8 @@ public class CardOverviewActivity extends AppCompatActivity {
 
     //connects to the xml layout, and sets onclick listeners
     private void setUiComponents(){
+        cardCountText = findViewById(R.id.textviewCardCount);
+        larnedCountText = findViewById(R.id.textviewLearned);
         backButton = findViewById(R.id.buttonBack);
         backgroundTint = findViewById(R.id.viewBackgroundTint);
         confirmUpdateButton = findViewById(R.id.buttonConfirmUpdate);
@@ -135,7 +140,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         if(frontText.getText().toString().isEmpty() || frontText.getText().toString().isEmpty()){
             return;
         }
-        Database.Card newCard = new Database.Card(frontText.getText().toString(), backText.getText().toString(), setId);
+        Database.Card newCard = new Database.Card(frontText.getText().toString(), backText.getText().toString(), setId, false);
         cardService.addCard(newCard);
         getCards();
 
@@ -169,6 +174,10 @@ public class CardOverviewActivity extends AppCompatActivity {
             public void onLoaded(List<Database.Card> cards) {
                 //set the card list = to the fetched cards
                 setCards = cards;
+
+                //set the card count text
+                cardCountText.setText(String.valueOf(cards.size()));
+
                 //set up recycler view
                 RecyclerView recyclerView = findViewById(R.id.recycler_view_cards);
                 recyclerView.setLayoutManager(new LinearLayoutManager(CardOverviewActivity.this));

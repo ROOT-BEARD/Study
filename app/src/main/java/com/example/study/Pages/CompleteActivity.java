@@ -31,8 +31,9 @@ public class CompleteActivity extends AppCompatActivity {
     String setId, setName, timeString;
     int total, score;
 
-    private SessionService sessionService = new SessionService();
-    private AuthService authService = new AuthService();
+    private final SessionService sessionService = new SessionService();
+    private final AuthService authService = new AuthService();
+    private final CardService cardService = new CardService();
 
     List<String> learned = new ArrayList<>();
 
@@ -52,7 +53,7 @@ public class CompleteActivity extends AppCompatActivity {
         setId = getIntent().getStringExtra("setId");
         setName = getIntent().getStringExtra("SetName");
         //mark the learned cards
-        CardService.markLearnedCards(learned);
+        cardService.markLearnedCards(learned);
         getScore();
 
         setUiComponents();
@@ -68,7 +69,7 @@ public class CompleteActivity extends AppCompatActivity {
         sessionService.addSession(newSession);
     }
 
-    //gets the components from the xml and sets up on click listeners
+    //gets the components from the XML and sets up on click listeners
     private void setUiComponents() {
         percentText = findViewById(R.id.textPercent);
         continueButton = findViewById(R.id.buttonContinue);
@@ -94,6 +95,7 @@ public class CompleteActivity extends AppCompatActivity {
         retryButton.setOnClickListener((e)->{
             Intent intent = new Intent(this, StudyActivity.class);
             intent.putExtra("SetId", setId);
+            intent.putExtra("SetName", setName);
             startActivity(intent);
         });
     }

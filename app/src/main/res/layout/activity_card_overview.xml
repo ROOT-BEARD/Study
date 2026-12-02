@@ -60,12 +60,14 @@
                 android:gravity="center"
                 android:layout_marginRight="20dp">
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="75dp"
                     android:layout_height="wrap_content"
-                    android:text="LEARNED"
+                    android:gravity="center"
+                    android:text="CARDS"
                     android:textStyle="bold"
                     />
                 <TextView
+                    android:id="@+id/textviewCardCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="10"
@@ -88,12 +90,14 @@
                 android:gravity="center"
                 android:layout_marginLeft="20dp">
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="75dp"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:text="LEARNED"
                     android:textStyle="bold"
                     />
                 <TextView
+                    android:id="@+id/textviewLearned"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="10"
