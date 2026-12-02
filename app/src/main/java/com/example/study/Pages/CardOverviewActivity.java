@@ -186,6 +186,7 @@ public class CardOverviewActivity extends AppCompatActivity {
                 //set the card list = to the fetched cards
                 setCards = cards;
 
+                learnedCards = 0;
                 //set the learned card amount
                 for(Database.Card card : cards){
                     if(card.learned){
