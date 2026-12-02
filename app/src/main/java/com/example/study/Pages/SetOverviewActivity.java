@@ -35,7 +35,7 @@ import java.util.List;
 public class SetOverviewActivity extends AppCompatActivity {
 
     private FirebaseUser user;
-    private Button addButton, createButton, backButton;
+    private Button addButton, createButton, backButton, pleaseSignInButton;
     private ConstraintLayout popOver;
     private EditText nameText;
     private View backgroundTint;
@@ -61,8 +61,13 @@ public class SetOverviewActivity extends AppCompatActivity {
 
         //set the loading frame to be visible
         loadingFrame.setVisibility(View.VISIBLE);
+        pleaseSignInButton.setVisibility(View.GONE);
 
-        getSets();
+        if(user != null){
+            getSets();
+        } else {
+            pleaseSignInButton.setVisibility(View.VISIBLE);
+        }
     }
 
     //gets the components from the XML and sets up on click listeners
@@ -74,8 +79,13 @@ public class SetOverviewActivity extends AppCompatActivity {
         popOver = findViewById(R.id.constraintAddPopover);
         nameText = findViewById(R.id.editTextName);
         backButton = findViewById(R.id.buttonBack);
+        pleaseSignInButton = findViewById(R.id.buttonPleaseSignIn);
 
         //set on click listeners
+        pleaseSignInButton.setOnClickListener(v->{
+            startActivity(new Intent(this, RegisterActivity.class));
+            finish();
+        });
         addButton.setOnClickListener(v->openPopOver());
         backgroundTint.setOnClickListener(v->closePopOver());
         createButton.setOnClickListener(v->handleAddSet());

@@ -109,6 +109,14 @@
         android:elevation="10dp"
         android:background="@color/white"
         android:visibility="gone">
+        <Button
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:textColor="@color/black"
+            android:id="@+id/buttonPleaseSignIn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="PLEASE SIGN IN"/>
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
