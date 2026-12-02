@@ -1,5 +1,6 @@
 package com.example.study.Database;
 
+import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentId;
 import com.google.firebase.firestore.PropertyName;
 
@@ -105,19 +106,20 @@ public class Database {
         @PropertyName("Score")
         public String score;
         @PropertyName("Created_at")
-        public String created_at;
+        public Timestamp created_at;
 
-        //no argument constructor for firebase
         public Session() {}
 
-        public Session(String user_id, String set_id, String score, String created_at){
+        public Session(String user_id, String set_id, String score,
+                       Timestamp created_at) {
             this.user_id = user_id;
             this.set_id = set_id;
             this.score = score;
             this.created_at = created_at;
         }
 
-        public Session(String id, String user_id, String set_id, String score, String created_at){
+        public Session(String id, String user_id, String set_id, String score,
+                       Timestamp created_at) {
             this.id = id;
             this.user_id = user_id;
             this.set_id = set_id;
