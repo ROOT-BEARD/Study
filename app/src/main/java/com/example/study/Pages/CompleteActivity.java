@@ -31,6 +31,7 @@ public class CompleteActivity extends AppCompatActivity {
     TextView totalText, timeText, percentText;
     String setId, setName, timeString;
     int total, score;
+    boolean unlearned;
 
     private final SessionService sessionService = new SessionService();
     private final AuthService authService = new AuthService();
@@ -53,6 +54,7 @@ public class CompleteActivity extends AppCompatActivity {
         learned = getIntent().getStringArrayListExtra("learned");
         setId = getIntent().getStringExtra("setId");
         setName = getIntent().getStringExtra("SetName");
+        unlearned = getIntent().getBooleanExtra("Unlearned", false);
         //mark the learned cards
         cardService.markLearnedCards(learned);
         getScore();
@@ -106,6 +108,7 @@ public class CompleteActivity extends AppCompatActivity {
             Intent intent = new Intent(this, StudyActivity.class);
             intent.putExtra("SetId", setId);
             intent.putExtra("SetName", setName);
+            intent.putExtra("Unlearned", unlearned);
             startActivity(intent);
         });
     }

@@ -33,6 +33,7 @@ public class StudyActivity extends AppCompatActivity {
     private CardService cardService = new CardService();
     private int currentCard = 0;
     boolean front = true;
+    boolean unlearned;
     private Handler handler = new Handler(Looper.getMainLooper());
 
     int complete = 0;
@@ -50,6 +51,7 @@ public class StudyActivity extends AppCompatActivity {
         //get the id and set name from the intent
         setId = getIntent().getStringExtra("SetId");
         setName = getIntent().getStringExtra("SetName");
+        unlearned = getIntent().getBooleanExtra("Unlearned", false);
 
         //connect ui components
         setUiComponents();
@@ -68,7 +70,15 @@ public class StudyActivity extends AppCompatActivity {
             * */
             @Override
             public void onLoaded(List<Database.Card> cards) {
-                setCards = cards;
+                if(unlearned){
+                    for(Database.Card card : cards){
+                        if(!card.learned){
+                            setCards.add(card);
+                        }
+                    }
+                } else {
+                    setCards = cards;
+                }
                 contentText.setText(setCards.get(currentCard).front);
                 total = setCards.size();
                 progressText.setText((complete + 1) + "/" + total);
@@ -210,6 +220,7 @@ public class StudyActivity extends AppCompatActivity {
         intent.putExtra("seconds", seconds);
         intent.putExtra("totalCards", total);
         intent.putExtra("SetName", setName);
+        intent.putExtra("Unlearned", unlearned);
         //start the new activity and end this one
         startActivity(intent);
         finish();

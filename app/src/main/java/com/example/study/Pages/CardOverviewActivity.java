@@ -29,7 +29,7 @@ import java.util.List;
 public class CardOverviewActivity extends AppCompatActivity {
 
     private List<Database.Card> setCards = new ArrayList<>();
-    private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton;
+    private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton, studyUnlearnedButton;
     private EditText frontText, backText;
     private ConstraintLayout cardPopup;
     private CardService cardService = new CardService();
@@ -39,6 +39,7 @@ public class CardOverviewActivity extends AppCompatActivity {
     private View backgroundTint;
     private Database.Card selectedCard;
     private String setId, setName;
+    int learnedCards;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,18 +76,15 @@ public class CardOverviewActivity extends AppCompatActivity {
         newCardButton = findViewById(R.id.buttonNewCard);
         deleteButton = findViewById(R.id.buttonDelete);
         deleteSetButton = findViewById(R.id.buttonDeleteSet);
+        studyUnlearnedButton = findViewById(R.id.buttonStudyUnlearned);
+
 
         deleteSetButton.setOnClickListener(v->handleDeleteSet());
 
         backgroundTint.setOnClickListener(v->closePopup());
         //when pressed start the study activity
-        studyButton.setOnClickListener(v -> {
-            Intent intent = new Intent(CardOverviewActivity.this, StudyActivity.class);
-            intent.putExtra("SetId", setId);
-            intent.putExtra("SetName", setName);
-            startActivity(intent);
-            finish();
-        });
+        studyButton.setOnClickListener(v -> handleStudy(false));
+        studyUnlearnedButton.setOnClickListener(v -> handleStudy(true));
         //when clicked, open the card in add mode
         newCardButton.setOnClickListener(v -> {
             openPopup(false);
@@ -96,6 +94,15 @@ public class CardOverviewActivity extends AppCompatActivity {
         deleteButton.setOnClickListener(v->handleDelete());
         confirmUpdateButton.setOnClickListener(v->handleUpdate());
         confirmAddButton.setOnClickListener(v->handleAdd());
+    }
+
+    private void handleStudy(boolean unlearned) {
+        Intent intent = new Intent(CardOverviewActivity.this, StudyActivity.class);
+        intent.putExtra("SetId", setId);
+        intent.putExtra("SetName", setName);
+        if(unlearned) intent.putExtra("Unlearned", true);
+        startActivity(intent);
+        finish();
     }
 
     //takes the user to the set over view activity
@@ -115,10 +122,14 @@ public class CardOverviewActivity extends AppCompatActivity {
     private void handleDelete(){
         closePopup();
         if(selectedCard == null) return;
-
+        if(selectedCard.learned) {
+            learnedCards--;
+            larnedCountText.setText(String.valueOf(learnedCards));
+        }
         cardService.deleteCard(selectedCard.id);
         getCards();
         selectedCard = null;
+        return;
     }
     //updates the currently selected card
     private void handleUpdate(){
@@ -174,6 +185,14 @@ public class CardOverviewActivity extends AppCompatActivity {
             public void onLoaded(List<Database.Card> cards) {
                 //set the card list = to the fetched cards
                 setCards = cards;
+
+                //set the learned card amount
+                for(Database.Card card : cards){
+                    if(card.learned){
+                        learnedCards++;
+                    }
+                }
+                larnedCountText.setText(String.valueOf(learnedCards));
 
                 //set the card count text
                 cardCountText.setText(String.valueOf(cards.size()));

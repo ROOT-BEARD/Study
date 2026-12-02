@@ -7,25 +7,28 @@
     android:layout_height="match_parent"
     tools:context=".Pages.CardOverviewActivity">
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonDeleteSet"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:icon="@drawable/ic_delete"
+        app:iconTint="@color/black"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        app:iconGravity="textStart"
+        app:iconSize="36dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:text="DELETE"
         android:backgroundTint="@color/worm"/>
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonBack"
         android:layout_width="45dp"
+        style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_height="45dp"
-        android:background="@drawable/rounded_button"
-        android:gravity="center"
-        android:includeFontPadding="false"
         android:padding="0dp"
+        app:icon="@drawable/ic_back"
+        app:iconSize="48dp"
+        app:iconTint="@color/black"
         android:layout_margin="3dp"
-        android:textSize="30sp"
-        app:backgroundTint="@null"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -79,6 +82,7 @@
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:background="@drawable/oval"
+                app:backgroundTint="@color/worm"
                 android:text="STUDY"
                 android:textStyle="bold"
                 android:textSize="16sp"
@@ -106,6 +110,17 @@
             </LinearLayout>
 
         </LinearLayout>
+        <Button
+            android:id="@+id/buttonStudyUnlearned"
+            android:layout_width="wrap_content"
+            android:layout_height="35dp"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:gravity="top"
+            android:text="study only unlearned"
+
+            />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -113,20 +128,25 @@
             >
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_view_cards"
+                android:layout_marginTop="20dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
                 />
         </LinearLayout>
     </LinearLayout>
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonNewCard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="add card"
+        android:layout_width="75dp"
+        android:layout_height="75dp"
+        app:iconSize="50dp"
+        android:background="@drawable/oval"
+        app:backgroundTint="@color/worm"
+        app:icon="@drawable/ic_add"
+        android:padding="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="5dp"
+        android:layout_margin="5dp"
         />
 
     <View
