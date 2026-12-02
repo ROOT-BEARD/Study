@@ -27,7 +27,7 @@ public class StudyActivity extends AppCompatActivity {
     private String setId, setName;
     private TextView contentText, progressText, setNameText;
     private Button skipButton;
-    private FrameLayout loadingFrame;
+    private FrameLayout loadingFrame, unlearnedFrame, learnedFrame;
     private List<Database.Card> setCards = new ArrayList<>();
     private List<Database.Card> learnedCards = new ArrayList<>();
     private CardService cardService = new CardService();
@@ -92,6 +92,10 @@ public class StudyActivity extends AppCompatActivity {
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 switch (motionEvent.getAction()){
                     case MotionEvent.ACTION_DOWN:
+
+                        learnedFrame.setVisibility(View.VISIBLE);
+                        unlearnedFrame.setVisibility(View.VISIBLE);
+
                         //when press down, get the x and y position
                         x = motionEvent.getRawX();
                         y = motionEvent.getRawY();
@@ -103,14 +107,27 @@ public class StudyActivity extends AppCompatActivity {
                                 .start();
                         return true;
                     case MotionEvent.ACTION_MOVE:
+                        learnedFrame.setPivotX(learnedFrame.getWidth());
+                        unlearnedFrame.setPivotX(0);
+
                         //when moving, set the x and y of the card to the position of the press
                         contentText.setTranslationX(motionEvent.getRawX() - x);
                         contentText.setTranslationY(motionEvent.getRawY() - y);
                         //rotate the card by the amount the current x has moved from where it was pressed
                         contentText.setRotation((motionEvent.getRawX() - x) * 0.05f);
+
+                        learnedFrame.setAlpha((motionEvent.getRawX() - x) * 0.001f);
+                        learnedFrame.setScaleX(Math.max(0f, Math.min((motionEvent.getRawX() - x) * 0.002f, 1f)));
+                        unlearnedFrame.setAlpha((x - motionEvent.getRawX()) * 0.001f);
+                        unlearnedFrame.setScaleX(Math.max(0f, Math.min((x - motionEvent.getRawX()) * 0.002f, 1f)));
                         return true;
                     //calls when the finger is lifted
                     case MotionEvent.ACTION_UP:
+                        learnedFrame.setAlpha(0);
+                        unlearnedFrame.setAlpha(0);
+                        learnedFrame.setVisibility(View.GONE);
+                        unlearnedFrame.setVisibility(View.GONE);
+
                         //if the position where the card was released minus a buffer is greater than
                         //where the card was first pressed, swipe it right
                         if(motionEvent.getRawX() - 200 > x){
@@ -157,6 +174,8 @@ public class StudyActivity extends AppCompatActivity {
         setNameText = findViewById(R.id.textSetName);
         skipButton = findViewById(R.id.buttonSkip);
         loadingFrame = findViewById(R.id.frameLoadingScreen);
+        unlearnedFrame = findViewById(R.id.frameMarkUnlearned);
+        learnedFrame = findViewById(R.id.frameMarkLearned);
 
         skipButton.setOnClickListener(new View.OnClickListener() {
             @Override

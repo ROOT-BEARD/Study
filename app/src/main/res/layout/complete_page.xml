@@ -36,8 +36,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonRetry"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                app:icon="@drawable/ic_restart"
+                app:iconTint="#78737D"
+                android:textColor="#78737D"
                 android:text="retry" />
         </LinearLayout>
         <LinearLayout
@@ -69,6 +73,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="CONTINUE"
+                android:backgroundTint="@color/worm"
                 android:textSize="32sp"
                 android:textStyle="bold"
                 android:layout_marginLeft="10dp"

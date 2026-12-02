@@ -27,7 +27,7 @@ public class CardService {
     public void updateCard(Database.Card card){
         db.collection("Cards")
                 .document(card.id)
-                .update("Front", card.front, "Back", card.back);
+                .update("Front", card.front, "Back", card.back, "Learned", card.learned);
     }
 
     //interface that can be called when cards are loaded

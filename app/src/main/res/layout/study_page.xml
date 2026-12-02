@@ -3,10 +3,31 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Pages.StudyActivity"
-    >
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".Pages.StudyActivity">
+
+    <FrameLayout
+        android:id="@+id/frameMarkUnlearned"
+        android:layout_width="200dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/unlearned_marker"
+        android:backgroundTint="#6FFF0032"
+        android:visibility="gone"
+        android:scaleX="0"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <FrameLayout
+        android:id="@+id/frameMarkLearned"
+        android:layout_width="200dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/learned_marker"
+        android:backgroundTint="#9000FF21"
+        android:visibility="gone"
+        android:scaleX="0"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <LinearLayout
+        android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
@@ -21,35 +42,36 @@
             android:text="STUDY SET NAME"
             android:textSize="28sp"
             android:textStyle="bold" />
+
         <TextView
             android:id="@+id/textProgress"
             android:layout_width="250dp"
             android:layout_height="30dp"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:text="10/10"
             android:gravity="center"
-            />
+            android:text="10/10"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/textViewContent"
-            android:padding="10dp"
             android:layout_width="350dp"
             android:layout_height="350dp"
             android:background="@drawable/background"
-            android:gravity="center"
-            android:text="FRONT"
             android:clickable="true"
+            android:elevation="10dp"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="FRONT"
             android:textColor="@color/black"
-            android:textSize="24sp"
-            android:elevation="10dp"/>
+            android:textSize="24sp" />
 
         <Button
             android:id="@+id/buttonSkip"
             android:layout_width="100dp"
             android:layout_height="50dp"
             android:layout_marginTop="50dp"
-            android:text="SKIP"
-            />
+            android:backgroundTint="@color/worm"
+            android:text="SKIP" />
     </LinearLayout>
     <FrameLayout
         android:id="@+id/frameLoadingScreen"
@@ -66,5 +88,6 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"/>
     </FrameLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

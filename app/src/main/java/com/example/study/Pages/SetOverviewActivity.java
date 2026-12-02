@@ -7,6 +7,7 @@ import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -34,13 +35,14 @@ import java.util.List;
 public class SetOverviewActivity extends AppCompatActivity {
 
     private FirebaseUser user;
-    private Button addButton, createButton;
+    private Button addButton, createButton, backButton;
     private ConstraintLayout popOver;
     private EditText nameText;
     private View backgroundTint;
     private final SetService setService = new SetService();
     private final AuthService authService = new AuthService();
     private List<Database.Set> setList = new ArrayList<>();
+    private FrameLayout loadingFrame;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,21 +58,30 @@ public class SetOverviewActivity extends AppCompatActivity {
         user = authService.getCurrentUser();
         //set up ui and get sets
         setUiComponents();
+
+        //set the loading frame to be visible
+        loadingFrame.setVisibility(View.VISIBLE);
+
         getSets();
     }
 
-    //gets the components from the xml and sets up on click listeners
+    //gets the components from the XML and sets up on click listeners
     private void setUiComponents() {
+        loadingFrame = findViewById(R.id.frameLoadingScreen);
         backgroundTint = findViewById(R.id.viewBackgroundTint);
         addButton = findViewById(R.id.buttonAdd);
         createButton = findViewById(R.id.buttonCreate);
         popOver = findViewById(R.id.constraintAddPopover);
         nameText = findViewById(R.id.editTextName);
+        backButton = findViewById(R.id.buttonBack);
 
         //set on click listeners
         addButton.setOnClickListener(v->openPopOver());
         backgroundTint.setOnClickListener(v->closePopOver());
         createButton.setOnClickListener(v->handleAddSet());
+        backButton.setOnClickListener(v->{
+            startActivity(new Intent(this, MainActivity.class));
+        });
     }
     //adds a set
     private void handleAddSet() {
@@ -124,6 +135,10 @@ public class SetOverviewActivity extends AppCompatActivity {
 
                 RecyclerView recyclerView = findViewById(R.id.RecyclerViewSets);
                 recyclerView.setLayoutManager(new GridLayoutManager(SetOverviewActivity.this, 2));
+
+                //set the loading frame to be gone
+                loadingFrame.setVisibility(View.GONE);
+
 
                 setOverviewAdapter adapter = new setOverviewAdapter(setList, new setOverviewAdapter.OnSetClickListener() {
                     //set the onclick listener for each card

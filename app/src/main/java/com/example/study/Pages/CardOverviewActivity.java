@@ -1,11 +1,14 @@
 package com.example.study.Pages;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -29,7 +32,7 @@ import java.util.List;
 public class CardOverviewActivity extends AppCompatActivity {
 
     private List<Database.Card> setCards = new ArrayList<>();
-    private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton, studyUnlearnedButton;
+    private Button studyButton, newCardButton, confirmAddButton, confirmUpdateButton, deleteButton, deleteSetButton, backButton, studyUnlearnedButton, learnedButton;
     private EditText frontText, backText;
     private ConstraintLayout cardPopup;
     private CardService cardService = new CardService();
@@ -39,6 +42,7 @@ public class CardOverviewActivity extends AppCompatActivity {
     private View backgroundTint;
     private Database.Card selectedCard;
     private String setId, setName;
+    private FrameLayout loadingFrame;
     int learnedCards;
 
     @Override
@@ -55,6 +59,10 @@ public class CardOverviewActivity extends AppCompatActivity {
         setName = getIntent().getStringExtra("SetName");
 
         setUiComponents();
+
+        //set the loading frame to be visible
+        loadingFrame.setVisibility(View.VISIBLE);
+
         getCards();
 
         setNameText.setText(setName);
@@ -62,6 +70,7 @@ public class CardOverviewActivity extends AppCompatActivity {
 
     //connects to the xml layout, and sets onclick listeners
     private void setUiComponents(){
+        loadingFrame = findViewById(R.id.frameLoadingScreen);
         cardCountText = findViewById(R.id.textviewCardCount);
         larnedCountText = findViewById(R.id.textviewLearned);
         backButton = findViewById(R.id.buttonBack);
@@ -77,7 +86,7 @@ public class CardOverviewActivity extends AppCompatActivity {
         deleteButton = findViewById(R.id.buttonDelete);
         deleteSetButton = findViewById(R.id.buttonDeleteSet);
         studyUnlearnedButton = findViewById(R.id.buttonStudyUnlearned);
-
+        learnedButton = findViewById(R.id.buttonLearned);
 
         deleteSetButton.setOnClickListener(v->handleDeleteSet());
 
@@ -94,9 +103,35 @@ public class CardOverviewActivity extends AppCompatActivity {
         deleteButton.setOnClickListener(v->handleDelete());
         confirmUpdateButton.setOnClickListener(v->handleUpdate());
         confirmAddButton.setOnClickListener(v->handleAdd());
+        learnedButton.setOnClickListener(v->handleToggleLearned());
+    }
+
+    private void handleToggleLearned() {
+        if(selectedCard == null) return;
+        selectedCard.learned = !selectedCard.learned;
+        if(selectedCard.learned){
+            learnedButton.setText("LEARNED");
+        } else {
+            learnedButton.setText("UNLEARNED");
+        }
     }
 
     private void handleStudy(boolean unlearned) {
+        if(setCards.size() <= 0){
+            showMessage("No Cards in Set");
+            return;
+        }
+        //check if there are any unlearned cards
+        if(unlearned){
+            int count = 0;
+            for(Database.Card card : setCards){
+                if(!card.learned) count++;
+            }
+            if(count <= 0){
+                showMessage("No Unlearned Cards in Set");
+                return;
+            }
+        }
         Intent intent = new Intent(CardOverviewActivity.this, StudyActivity.class);
         intent.putExtra("SetId", setId);
         intent.putExtra("SetName", setName);
@@ -161,6 +196,7 @@ public class CardOverviewActivity extends AppCompatActivity {
     private void closePopup(){
         frontText.setText(null);
         backText.setText(null);
+        learnedButton.setVisibility(View.GONE);
         cardPopup.setVisibility(View.GONE);
         confirmAddButton.setVisibility(View.GONE);
         confirmUpdateButton.setVisibility(View.GONE);
@@ -171,7 +207,12 @@ public class CardOverviewActivity extends AppCompatActivity {
         cardPopup.setVisibility(View.VISIBLE);
         backgroundTint.setVisibility(View.VISIBLE);
         if(update){
+            learnedButton.setVisibility(View.VISIBLE);
             confirmUpdateButton.setVisibility(View.VISIBLE);
+            if(selectedCard != null){
+                if(selectedCard.learned == true) learnedButton.setText("LEARNED");
+                else learnedButton.setText("UNLEARNED");
+            }
         }else{
             confirmAddButton.setVisibility(View.VISIBLE);
         }
@@ -195,6 +236,9 @@ public class CardOverviewActivity extends AppCompatActivity {
                 }
                 larnedCountText.setText(String.valueOf(learnedCards));
 
+                //set the loading frame to be gone
+                loadingFrame.setVisibility(View.GONE);
+
                 //set the card count text
                 cardCountText.setText(String.valueOf(cards.size()));
 
@@ -208,12 +252,16 @@ public class CardOverviewActivity extends AppCompatActivity {
                         //set the edit text to the cards text, set as selected card, and open popup
                         frontText.setText(card.front);
                         backText.setText(card.back);
-                        openPopup(true);
                         selectedCard = card;
+                        openPopup(true);
                     }
                 });
                 recyclerView.setAdapter(adapter);
             }
         });
+    }
+
+    private void showMessage(String message){
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 }
